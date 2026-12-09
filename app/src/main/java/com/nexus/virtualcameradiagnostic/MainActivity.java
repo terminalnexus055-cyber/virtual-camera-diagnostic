@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
                 (result == PackageManager.PERMISSION_GRANTED ? "GRANTED" : "NOT GRANTED"));
         try {
             PermissionInfo info = getPackageManager().getPermissionInfo(permission, 0);
-            line("  protectionLevel: " + PermissionInfo.protectionToString(info.protectionLevel));
+            line("  protectionLevel: " + ("0x" + Integer.toHexString(info.protectionLevel)));
         } catch (PackageManager.NameNotFoundException e) {
             line("  permission metadata: NOT EXPOSED");
         } catch (Throwable t) {
