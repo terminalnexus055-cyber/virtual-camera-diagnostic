@@ -90,9 +90,14 @@ public class MainActivity extends Activity {
             Class<?> managerClass = Class.forName(
                     "android.companion.virtual.VirtualDeviceManager");
             try {
-                Method support = managerClass.getDeclaredMethod("isVirtualCameraSupported");
-                Object value = support.invoke(null);
-                line("isVirtualCameraSupported(): " + value);
+                Object manager = getSystemService("virtualdevice");
+                if (manager == null) {
+                    line("VirtualDeviceManager service unavailable to this app");
+                } else {
+                    Method support = managerClass.getMethod("isVirtualCameraSupported");
+                    Object value = support.invoke(manager);
+                    line("isVirtualCameraSupported(): " + value);
+                }
             } catch (NoSuchMethodException e) {
                 line("isVirtualCameraSupported(): METHOD NOT AVAILABLE on this Android build");
             }
